@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IIT Preparation & Exam Tracker</title>
+  <meta name="description" content="A premium prep tracker for JEE Mains, EAPCET, and Telangana State Intermediate Board. Custom target dates, remarks, and local backup support.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="logo-section">
+        <h1>IIT Prep Tracker</h1>
+        <p>JEE • EAPCET • TELANGANA INTERBOARD</p>
+      </div>
+      <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Light/Dark Theme">
+        <!-- SVG Theme Icon will be injected by JS -->
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m0 13.5V21M9.75 12l-.938-.938m9.75 9.75-1.938-1.938M7.25 12h2.25m9 0h2.25m-15 4.5 1.938-1.938M12 9.75a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5Z" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Dashboard Progress Grid -->
+    <section class="dashboard-grid">
+      <div id="jee-progress-card" class="progress-card exam-tab selected-card" data-exam="jee">
+        <div class="card-header">
+          <h3>JEE Preparation</h3>
+          <span class="percentage">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="stat-subtext">0/0 Completed</div>
+      </div>
+
+      <div id="eapcet-progress-card" class="progress-card exam-tab" data-exam="eapcet">
+        <div class="card-header">
+          <h3>EAPCET Prep</h3>
+          <span class="percentage">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="stat-subtext">0/0 Completed</div>
+      </div>
+
+      <div id="inter-progress-card" class="progress-card exam-tab" data-exam="inter">
+        <div class="card-header">
+          <h3>TS Intermediate Board</h3>
+          <span class="percentage">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="stat-subtext">0/0 Completed</div>
+      </div>
+    </section>
+
+    <!-- Detailed Status Counter Row for Active Exam -->
+    <section class="detailed-stats-row">
+      <div class="status-stat-card total">
+        <div class="label">Total Topics</div>
+        <div id="count-total" class="value">0</div>
+      </div>
+      <div class="status-stat-card completed">
+        <div class="label">Completed</div>
+        <div id="count-completed" class="value">0</div>
+      </div>
+      <div class="status-stat-card in-progress">
+        <div class="label">In Progress</div>
+        <div id="count-in-progress" class="value">0</div>
+      </div>
+      <div class="status-stat-card revision">
+        <div class="label">Revision Needed</div>
+        <div id="count-revision" class="value">0</div>
+      </div>
+    </section>
+
+    <!-- Controls and Search Panel -->
+    <section class="toolbar-panel">
+      <div class="search-filter-group">
+        <div class="search-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.602 10.602Z" />
+          </svg>
+          <input type="text" id="search-input" class="search-input" placeholder="Search topics or chapters...">
+        </div>
+        <select id="status-filter" class="select-filter">
+          <option value="all">All Statuses</option>
+          <option value="not-started">Not Started</option>
+          <option value="in-progress">In Progress</option>
+          <option value="completed">Completed</option>
+          <option value="revision">Revision Needed</option>
+        </select>
+      </div>
+
+      <div class="actions-group">
+        <button id="add-topic-btn" class="btn btn-primary" title="Add custom chapter">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          Add Custom Chapter
+        </button>
+        <button id="export-btn" class="btn btn-secondary" title="Export progress data to a JSON backup file">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          Backup Data
+        </button>
+        <button id="import-btn" class="btn btn-secondary" title="Restore progress data from a JSON backup file">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+          </svg>
+          Restore
+        </button>
+        <input type="file" id="import-file-input" accept=".json" style="display: none;">
+        <button id="reset-btn" class="btn btn-danger" title="Clear all local data and reset to default chapters">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-3.182V8.25h-4.99" />
+          </svg>
+          Reset All
+        </button>
+      </div>
+    </section>
+
+    <!-- Sub-tab Navigation (Subject Filters) -->
+    <div class="tab-container">
+      <button class="subject-tab active" data-subject="maths">Mathematics</button>
+      <button class="subject-tab" data-subject="physics">Physics</button>
+      <button class="subject-tab" data-subject="chemistry">Chemistry</button>
+    </div>
+
+    <!-- Tracker Data Table -->
+    <div class="table-responsive">
+      <table class="tracker-table">
+        <thead>
+          <tr>
+            <th class="col-sno">S.No</th>
+            <th class="col-name">Topic/Chapter Name</th>
+            <th class="col-month">Target Month</th>
+            <th class="col-day">Target Day</th>
+            <th class="col-status">Status</th>
+            <th class="col-remark">Remark / Study Log</th>
+            <th class="col-actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tracker-tbody">
+          <!-- Dynamically populated by app.js -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Add Custom Topic Modal -->
+  <div id="add-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add Custom Chapter</h3>
+        <button class="close-btn">&times;</button>
+      </div>
+      <form id="add-chapter-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="modal-exam">Exam/Board</label>
+            <select id="modal-exam" class="form-select" required>
+              <option value="jee">JEE Mains</option>
+              <option value="eapcet">EAPCET</option>
+              <option value="inter">TS Intermediate</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="modal-subject">Subject</label>
+            <select id="modal-subject" class="form-select" required>
+              <option value="maths">Mathematics</option>
+              <option value="physics">Physics</option>
+              <option value="chemistry">Chemistry</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="modal-name">Chapter/Topic Name</label>
+          <input type="text" id="modal-name" class="form-input" placeholder="e.g. Chemical Equilibrium Part 2" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="modal-month">Target Month</label>
+            <select id="modal-month" class="form-select">
+              <option value="">-- Target Month --</option>
+              <option value="January">January</option>
+              <option value="February">February</option>
+              <option value="March">March</option>
+              <option value="April">April</option>
+              <option value="May">May</option>
+              <option value="June">June</option>
+              <option value="July">July</option>
+              <option value="August">August</option>
+              <option value="September">September</option>
+              <option value="October">October</option>
+              <option value="November">November</option>
+              <option value="December">December</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="modal-day">Target Day</label>
+            <input type="number" id="modal-day" class="form-input" min="1" max="31" placeholder="1-31">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="modal-status">Status</label>
+          <select id="modal-status" class="form-select">
+            <option value="not-started">Not Started</option>
+            <option value="in-progress">In Progress</option>
+            <option value="completed">Completed</option>
+            <option value="revision">Needs Revision</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="modal-remark">Remark / Comment</label>
+          <input type="text" id="modal-remark" class="form-input" placeholder="Notes, page references, etc.">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="modal-cancel" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Chapter</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
